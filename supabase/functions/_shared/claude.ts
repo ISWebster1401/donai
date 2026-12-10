@@ -27,11 +27,13 @@ export async function callClaude(system: string, messages: ChatMessage[], maxTok
       method: "POST",
       signal: controller.signal,
       headers: { "x-api-key": apiKey, "anthropic-version": "2023-06-01", "content-type": "application/json" },
-      body: JSON.stringify({ model: FAST_MODEL, max_tokens: maxTokens, system, messages }),
+      // Thinking is disabled: these are short, latency-sensitive extraction/answer tasks.
+      body: JSON.stringify({ model: FAST_MODEL, max_tokens: maxTokens, system, messages, thinking: { type: "disabled" } }),
     });
     if (!res.ok) throw new Error(`Anthropic ${res.status}: ${await res.text()}`);
     const data = await res.json();
-    return data.content?.[0]?.text ?? "";
+    const textBlock = data.content?.find((block: { type: string }) => block.type === "text");
+    return textBlock?.text ?? "";
   } finally {
     clearTimeout(timer);
   }
