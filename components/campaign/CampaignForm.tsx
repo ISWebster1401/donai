@@ -50,6 +50,10 @@ export function CampaignForm({ initial, isSubmitting, onConfirm }: Props) {
           onChange={(e) => update({ blood_type: e.target.value || null })} className={FIELD} />
       </label>
       <label className="flex items-start gap-3 text-base">
+        <input type="checkbox" checked={campaign.is_public} onChange={(e) => update({ is_public: e.target.checked })} className="mt-1 h-5 w-5 accent-red-600" />
+        {copy.publicListing}
+      </label>
+      <label className="flex items-start gap-3 text-base">
         <input type="checkbox" checked={isAuthorized} onChange={(e) => setIsAuthorized(e.target.checked)} className="mt-1 h-5 w-5 accent-red-600" />
         {copy.authorization}
       </label>

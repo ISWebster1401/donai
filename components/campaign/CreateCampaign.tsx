@@ -9,7 +9,7 @@ import { createCampaign, saveLocalMessage, validateCampaign, type NewCampaign } 
 import type { ExtractedCampaign } from "@/lib/ai/invoke";
 import { t } from "@/lib/i18n";
 
-const EMPTY: NewCampaign = { first_name: "", hospital: "", goal: 10, deadline: null, blood_type: null };
+const EMPTY: NewCampaign = { first_name: "", hospital: "", goal: 10, deadline: null, blood_type: null, is_public: false };
 
 export function CreateCampaign() {
   const router = useRouter();

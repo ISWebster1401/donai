@@ -11,6 +11,7 @@ export type Campaign = {
   blood_type: string | null;
   goal: number;
   deadline: string | null;
+  is_public: boolean;
 };
 
 export type PledgeStatus = "pledged" | "donated";
@@ -30,6 +31,7 @@ export type NewCampaign = {
   goal: number;
   deadline: string | null;
   blood_type: string | null;
+  is_public: boolean;
 };
 
 const SLUG_SUFFIX_LENGTH = 4;
@@ -73,6 +75,7 @@ export async function createCampaign(c: NewCampaign): Promise<string> {
     goal: c.goal,
     deadline: c.deadline || null,
     blood_type: c.blood_type?.trim() || null,
+    is_public: c.is_public,
   });
   if (error) throw new Error(error.message);
   return slug;

@@ -15,6 +15,7 @@ export const campaign = {
     bloodType: "Tipo de sangre (opcional)",
     bloodTypePlaceholder: "Ej.: O+",
     authorization: "Declaro que tengo autorización del paciente o su familia.",
+    publicListing: "Mostrar mi campaña en el listado público de DonAI (nombre de pila, hospital y avance)",
     submit: "Crear campaña",
     submitting: "Creando…",
   },
