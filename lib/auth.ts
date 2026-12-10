@@ -28,11 +28,17 @@ export async function sendSaveCampaignLink(email: string, redirectTo: string): P
   throwOnError(error);
 }
 
-// Returning owner on another device: only accounts that already exist can sign in.
-export async function sendSignInLink(email: string, redirectTo: string): Promise<void> {
+// Sign in or create an account. An anonymous session is upgraded first so its campaigns carry over;
+// if that email already belongs to an account, fall back to a regular sign-in link.
+export async function sendLoginLink(email: string, redirectTo: string): Promise<void> {
+  const session = await getSessionInfo();
+  if (session?.isAnonymous) {
+    const upgraded = await sendSaveCampaignLink(email, redirectTo).then(() => true, () => false);
+    if (upgraded) return;
+  }
   const { error } = await getSupabase().auth.signInWithOtp({
     email: email.trim(),
-    options: { shouldCreateUser: false, emailRedirectTo: redirectTo },
+    options: { shouldCreateUser: true, emailRedirectTo: redirectTo },
   });
   throwOnError(error);
 }
