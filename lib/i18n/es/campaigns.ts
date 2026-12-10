@@ -1,0 +1,16 @@
+export const campaigns = {
+  title: "Campañas que necesitan donantes",
+  subtitle: "Familias que eligieron mostrar su campaña. Elige una, revisa los requisitos y comprométete a donar.",
+  needs: (name: string, goal: number) => `${name} necesita ${goal} donantes`,
+  progress: (count: number) => (count === 1 ? "lleva 1" : `lleva ${count}`),
+  deadline: (date: string) => `Hasta el ${date}`,
+  goalReached: "Meta cumplida",
+  cta: "Quiero donar",
+  empty: "Todavía no hay campañas públicas. Crea la primera.",
+  error: "No pudimos cargar las campañas. Intenta recargar la página.",
+  loading: "Cargando campañas",
+  liveNote: "Se actualiza en vivo",
+  navLabel: "Ver campañas",
+  landingTitle: "Hay personas esperando hoy",
+  landingCta: "Ver todas las campañas →",
+} as const;

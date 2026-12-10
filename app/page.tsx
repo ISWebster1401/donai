@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { CampaignDirectory } from "@/components/campaigns/CampaignDirectory";
 import { DemoCounter } from "@/components/landing/DemoCounter";
 import { ScrollReveal } from "@/components/ui/scroll-reveal";
 import { t } from "@/lib/i18n";
@@ -26,7 +27,7 @@ function Hero() {
         <p className="max-w-xl text-2xl leading-relaxed text-stone-600">{t.landing.heroSubtitle}</p>
         <div className="flex flex-wrap items-center gap-4">
           <CreateButton />
-          <a href="#how-it-works" className="px-2 py-4 font-semibold text-stone-600 hover:text-stone-900">{t.landing.howItWorksLink}</a>
+          <Link href="/campaigns" className="px-2 py-4 text-xl font-semibold text-stone-700 hover:text-stone-900">{t.campaigns.navLabel} →</Link>
         </div>
       </div>
       <DemoCounter />
@@ -61,6 +62,16 @@ function Stats() {
         </div>
         <p className="mt-16 text-sm text-stone-400">{t.landing.statsSource}</p>
       </div>
+    </section>
+  );
+}
+
+function OpenCampaigns() {
+  return (
+    <section className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
+      <ScrollReveal><h2 className="mb-12 text-5xl font-bold tracking-tight sm:text-6xl">{t.campaigns.landingTitle}</h2></ScrollReveal>
+      <CampaignDirectory limit={4} />
+      <Link href="/campaigns" className="mt-10 inline-block text-2xl font-semibold text-red-700 underline-offset-4 hover:underline">{t.campaigns.landingCta}</Link>
     </section>
   );
 }
@@ -142,6 +153,7 @@ export default function HomePage() {
       <Hero />
       <Problem />
       <Stats />
+      <OpenCampaigns />
       <HowItWorks />
       <Example />
       <Principles />
