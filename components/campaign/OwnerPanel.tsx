@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { SaveCampaignEmail } from "@/components/auth/SaveCampaignEmail";
 import { ensureAnonSession } from "@/lib/supabase";
 import { getCampaign, type Campaign, type Pledge } from "@/lib/campaigns";
 import { deleteCampaign, deletePledge, listPhones, markDonated } from "@/lib/owner-panel";
@@ -92,7 +93,13 @@ export function OwnerPanel({ slug }: Props) {
   }
 
   if (access === "loading") return <p className="p-12 text-center text-xl text-stone-500">{t.common.loading}</p>;
-  if (access === "denied" || !campaign) return <p className="p-12 text-center text-xl text-stone-600">{copy.denied}</p>;
+  if (access === "denied" || !campaign) {
+    return (
+      <p className="p-12 text-center text-xl text-stone-600">
+        {copy.denied} <Link href="/login" className="font-semibold text-red-600 underline">{t.campaign.auth.signInLink}</Link>
+      </p>
+    );
+  }
 
   return (
     <main className="mx-auto flex max-w-3xl flex-col gap-8 px-6 py-10">
@@ -106,6 +113,7 @@ export function OwnerPanel({ slug }: Props) {
         ))}
       </ul>
       {pledges.length === 0 && <p className="text-stone-500">{copy.empty}</p>}
+      <SaveCampaignEmail slug={slug} />
       <button onClick={handleDeleteCampaign} className="w-fit text-sm text-stone-500 underline">{copy.deleteCampaign}</button>
     </main>
   );

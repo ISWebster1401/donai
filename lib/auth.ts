@@ -1,0 +1,53 @@
+// Passwordless magic-link auth. Anonymous users are upgraded in place, keeping the same uid,
+// so their campaigns stay theirs. supabase-js picks up the session from the URL on return.
+import { getSupabase } from "@/lib/supabase";
+import type { Campaign } from "@/lib/campaigns";
+
+export type SessionInfo = { userId: string; email: string | null; isAnonymous: boolean };
+
+const VALID_EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+export function isValidEmail(email: string): boolean {
+  return VALID_EMAIL.test(email.trim());
+}
+
+function throwOnError(error: { message: string } | null): void {
+  if (error) throw new Error(error.message);
+}
+
+export async function getSessionInfo(): Promise<SessionInfo | null> {
+  const { data } = await getSupabase().auth.getSession();
+  const user = data.session?.user;
+  if (!user) return null;
+  return { userId: user.id, email: user.email ?? null, isAnonymous: Boolean(user.is_anonymous) };
+}
+
+// Anonymous → permanent: attaches the email to the current user; the link confirms it.
+export async function sendSaveCampaignLink(email: string, redirectTo: string): Promise<void> {
+  const { error } = await getSupabase().auth.updateUser({ email: email.trim() }, { emailRedirectTo: redirectTo });
+  throwOnError(error);
+}
+
+// Returning owner on another device: only accounts that already exist can sign in.
+export async function sendSignInLink(email: string, redirectTo: string): Promise<void> {
+  const { error } = await getSupabase().auth.signInWithOtp({
+    email: email.trim(),
+    options: { shouldCreateUser: false, emailRedirectTo: redirectTo },
+  });
+  throwOnError(error);
+}
+
+export async function signOut(): Promise<void> {
+  const { error } = await getSupabase().auth.signOut();
+  throwOnError(error);
+}
+
+export async function listMyCampaigns(userId: string): Promise<Campaign[]> {
+  const { data, error } = await getSupabase()
+    .from("campaigns")
+    .select("*")
+    .eq("owner", userId)
+    .order("created_at", { ascending: false });
+  throwOnError(error);
+  return (data ?? []) as Campaign[];
+}
