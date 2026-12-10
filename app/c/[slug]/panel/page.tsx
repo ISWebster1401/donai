@@ -1,10 +1,11 @@
-import { PanelDueno } from "@/components/campana/PanelDueno";
+import { OwnerPanel } from "@/components/campaign/OwnerPanel";
+import { t } from "@/lib/i18n";
 
-export const metadata = { title: "Panel de la familia · DonAI" };
+export const metadata = { title: t.campaign.panel.pageTitle };
 
 type Props = { params: Promise<{ slug: string }> };
 
 export default async function PanelPage({ params }: Props) {
   const { slug } = await params;
-  return <PanelDueno slug={slug} />;
+  return <OwnerPanel slug={slug} />;
 }

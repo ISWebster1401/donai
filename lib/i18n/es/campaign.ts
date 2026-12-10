@@ -1,0 +1,83 @@
+// Owned by the campaign feature (create, public page, owner panel).
+export const campaign = {
+  create: {
+    pageTitle: "Crear campaña · DonAI",
+    heading: "Crea tu campaña",
+    reviewHint: "Revisa y corrige los datos antes de crear.",
+    sessionError: "No se pudo iniciar sesión. Recarga la página.",
+    createError: "No pudimos crear la campaña. Intenta de nuevo.",
+  },
+  form: {
+    firstName: "Nombre de pila del paciente",
+    hospital: "Hospital",
+    goal: "Donantes necesarios",
+    deadline: "Fecha límite",
+    bloodType: "Tipo de sangre (opcional)",
+    bloodTypePlaceholder: "Ej.: O+",
+    authorization: "Declaro que tengo autorización del paciente o su familia.",
+    submit: "Crear campaña",
+    submitting: "Creando…",
+  },
+  validation: {
+    firstName: "Escribe el nombre de pila del paciente.",
+    hospital: "Escribe el hospital.",
+    goal: (max: number) => `La meta debe ser entre 1 y ${max}.`,
+  },
+  view: {
+    notFound: "Esta campaña no existe o fue eliminada.",
+    loadError: "No pudimos cargar la campaña.",
+    heading: (name: string) => `${name} necesita donantes de sangre`,
+    until: (date: string) => ` · hasta el ${date}`,
+    openPanel: "Abrir panel de la familia",
+    voluntary: "La donación de sangre es voluntaria y no remunerada.",
+    dateLocale: "es-CL",
+  },
+  counter: {
+    of: (goal: number) => ` de ${goal}`,
+    label: "donantes comprometidos",
+    goalReached: "¡Meta cumplida! Gracias a cada persona que se sumó.",
+  },
+  donors: {
+    empty: "Sé la primera persona en sumarte.",
+    donatedLabel: "donó",
+  },
+  pledge: {
+    heading: "Me comprometo a donar",
+    requirementsLegend: "Requisitos generales (informativos)",
+    firstName: "Tu nombre de pila",
+    phone: "Tu teléfono",
+    phonePlaceholder: "+56 9 1234 5678",
+    phoneInvalid: "Revisa el teléfono (ej.: +56 9 1234 5678).",
+    consent:
+      "Autorizo a compartir mi nombre de pila públicamente y mi teléfono solo con la familia, únicamente para coordinar esta donación.",
+    submit: "Me comprometo a donar",
+    submitting: "Enviando…",
+    success: "¡Gracias! La familia te contactará para coordinar.",
+    error: "No pudimos guardar tu compromiso. Intenta de nuevo.",
+  },
+  share: {
+    qrCaption: "Escanea para sumarte",
+  },
+  panel: {
+    pageTitle: "Panel de la familia · DonAI",
+    back: "← Volver a la campaña",
+    heading: (name: string) => `Panel de ${name}`,
+    summary: (pledged: number, goal: number, donated: number) =>
+      `${pledged} de ${goal} comprometidos · ${donated} donaron`,
+    denied: "Solo quien creó la campaña puede ver este panel, desde el mismo navegador.",
+    noPhone: "Sin teléfono",
+    donated: "Donó",
+    verified: " · verificado",
+    markDonated: "Donó",
+    remove: "Eliminar",
+    empty: "Aún no hay compromisos. Comparte el link.",
+    deleteCampaign: "Eliminar campaña",
+    confirmDelete: "¿Eliminar la campaña y todos sus compromisos? No se puede deshacer.",
+    phonesError: "No pudimos cargar los teléfonos.",
+    actionError: "No se pudo completar la acción.",
+  },
+  support: {
+    button: "Apoyar la plataforma",
+    note: "Aporte voluntario a DonAI. No va a donantes. Modo de prueba: no se cobra.",
+  },
+} as const;

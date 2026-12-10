@@ -1,12 +1,14 @@
-// Llamada mínima a la API de Anthropic. La llave vive solo como secreto de Supabase.
+// Minimal Anthropic API client. The key lives only as a Supabase secret.
 export const CORS_HEADERS = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
   "Access-Control-Allow-Methods": "POST, OPTIONS",
 };
 
-const MODELO_RAPIDO = "claude-haiku-5-5";
+const FAST_MODEL = "claude-haiku-5-5";
 const TIMEOUT_MS = 8000;
+
+export type ChatMessage = { role: "user" | "assistant"; content: string };
 
 export function jsonResponse(body: unknown, status = 200): Response {
   return new Response(JSON.stringify(body), {
@@ -15,9 +17,9 @@ export function jsonResponse(body: unknown, status = 200): Response {
   });
 }
 
-export async function llamarClaude(system: string, mensajes: { role: "user" | "assistant"; content: string }[], maxTokens = 600): Promise<string> {
+export async function callClaude(system: string, messages: ChatMessage[], maxTokens = 600): Promise<string> {
   const apiKey = Deno.env.get("ANTHROPIC_API_KEY");
-  if (!apiKey) throw new Error("Falta ANTHROPIC_API_KEY");
+  if (!apiKey) throw new Error("Missing ANTHROPIC_API_KEY");
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), TIMEOUT_MS);
   try {
@@ -25,7 +27,7 @@ export async function llamarClaude(system: string, mensajes: { role: "user" | "a
       method: "POST",
       signal: controller.signal,
       headers: { "x-api-key": apiKey, "anthropic-version": "2023-06-01", "content-type": "application/json" },
-      body: JSON.stringify({ model: MODELO_RAPIDO, max_tokens: maxTokens, system, messages: mensajes }),
+      body: JSON.stringify({ model: FAST_MODEL, max_tokens: maxTokens, system, messages }),
     });
     if (!res.ok) throw new Error(`Anthropic ${res.status}: ${await res.text()}`);
     const data = await res.json();

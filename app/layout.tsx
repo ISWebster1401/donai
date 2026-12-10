@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Geist } from "next/font/google";
 import "./globals.css";
+import { DEFAULT_LOCALE, t } from "@/lib/i18n";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -8,9 +9,8 @@ const geistSans = Geist({
 });
 
 export const metadata: Metadata = {
-  title: "DonAI · Consigue donantes de sangre en minutos",
-  description:
-    "Crea una campaña con una frase, comparte el link y mira en vivo cómo se suman los donantes.",
+  title: t.common.meta.title,
+  description: t.common.meta.description,
 };
 
 export default function RootLayout({
@@ -19,13 +19,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="es">
+    <html lang={DEFAULT_LOCALE}>
       <body className={`${geistSans.variable} antialiased`}>
         {children}
-        <footer className="px-6 py-8 text-center text-sm text-stone-500">
-          DonAI no está afiliada al Ministerio de Salud ni a ningún hospital.
-          Prototipo de demostración.
-        </footer>
+        <footer className="px-6 py-8 text-center text-sm text-stone-500">{t.common.footer}</footer>
       </body>
     </html>
   );

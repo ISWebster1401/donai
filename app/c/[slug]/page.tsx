@@ -1,8 +1,8 @@
-import { VistaCampana } from "@/components/campana/VistaCampana";
+import { CampaignView } from "@/components/campaign/CampaignView";
 
 type Props = { params: Promise<{ slug: string }> };
 
-export default async function CampanaPage({ params }: Props) {
+export default async function CampaignPage({ params }: Props) {
   const { slug } = await params;
-  return <VistaCampana slug={slug} />;
+  return <CampaignView slug={slug} />;
 }

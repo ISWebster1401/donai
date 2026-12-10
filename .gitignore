@@ -43,3 +43,4 @@ supabase.secrets.env
 supabase/.temp/
 .playwright-mcp/
 /.next-dev/
+!.env.example
