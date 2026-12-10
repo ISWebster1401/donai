@@ -18,9 +18,6 @@ function Hero() {
   return (
     <section className="mx-auto grid min-h-[100svh] max-w-6xl items-center gap-10 px-4 py-10 sm:px-6 lg:grid-cols-2 lg:gap-16">
       <div className="flex flex-col gap-6">
-        <p className="flex items-center gap-2 text-lg font-bold text-red-600">
-          <img src="/drop.svg" alt="" className="h-7 w-7" /> {t.common.brand}
-        </p>
         <h1 className="text-[clamp(2.6rem,7vw,4.75rem)] font-bold leading-[1.02] tracking-tight">
           {t.landing.heroTitleStart} <span className="text-red-600">{t.landing.heroTitleHighlight}</span>
         </h1>
