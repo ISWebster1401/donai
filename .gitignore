@@ -42,3 +42,4 @@ next-env.d.ts
 supabase.secrets.env
 supabase/.temp/
 .playwright-mcp/
+/.next-dev/
