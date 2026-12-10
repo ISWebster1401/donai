@@ -9,6 +9,13 @@ export const landing = {
   loadingCounter: "Cargando contador",
   problemStrong: "Cuando alguien se opera, la familia sale a buscar donantes por WhatsApp.",
   problemSoft: " Mensajes reenviados, listas perdidas, nadie sabe cuántos van.",
+  statsTitle: "La sangre no se fabrica. Se dona.",
+  stats: [
+    { value: "62%", label: "de las donaciones en Chile en 2025 fueron de reposición: familia y amigos buscando donantes para un paciente." },
+    { value: "19", label: "donaciones por cada 1.000 habitantes al año. La meta del Minsal es 30 al 2030." },
+    { value: "28,9", label: "es la mediana en países de ingresos altos según la OMS. Chile está lejos." },
+  ],
+  statsSource: "Fuentes: Minsal, informe de donación de sangre 2023–2025; OMS, Disponibilidad y seguridad de la sangre.",
   stepsTitle: "Tres pasos. Cero formularios de hospital.",
   steps: [
     { title: "Cuéntanos qué pasa", body: "Escribe una frase como se la dirías a un amigo. La IA arma la campaña y tú confirmas cada dato." },
