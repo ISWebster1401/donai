@@ -55,6 +55,14 @@ export const campaign = {
     success: "¡Gracias! La familia te contactará para coordinar.",
     error: "No pudimos guardar tu compromiso. Intenta de nuevo.",
   },
+  thanks: {
+    heading: (name: string) => `¡Gracias por sumarte a la campaña de ${name}!`,
+    familyWillCall: "La familia te contactará para coordinar el día de la donación.",
+    remember: "Recuerda para ese día:",
+    inviteButton: "Invita a otra persona por WhatsApp",
+    inviteMessage: (name: string, link: string) =>
+      `Me comprometí a donar sangre para ${name}. ¿Te sumas? Es voluntario y toma un minuto: ${link}`,
+  },
   share: {
     qrCaption: "Escanea para sumarte",
   },

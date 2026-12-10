@@ -1,16 +1,17 @@
 "use client";
 // Pledge to donate: informational requirements + name + phone + explicit, unchecked consent.
 import { useState } from "react";
+import { PledgeThanks } from "@/components/campaign/PledgeThanks";
 import { createPledge } from "@/lib/campaigns";
 import { t } from "@/lib/i18n";
 
-type Props = { campaignId: string };
+type Props = { campaignId: string; patientName: string; campaignUrl: string };
 type SubmitState = "idle" | "sending" | "done" | "error";
 
 const FIELD = "w-full rounded-2xl border border-stone-200 bg-white px-4 py-3 text-lg focus:border-red-500 focus:outline-none";
 const VALID_PHONE = /^\+?[0-9\s]{8,15}$/;
 
-export function PledgeForm({ campaignId }: Props) {
+export function PledgeForm({ campaignId, patientName, campaignUrl }: Props) {
   const copy = t.campaign.pledge;
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
@@ -37,9 +38,7 @@ export function PledgeForm({ campaignId }: Props) {
     }
   }
 
-  if (state === "done") {
-    return <div className="rounded-3xl bg-red-50 p-6 text-xl font-semibold text-red-700">{copy.success}</div>;
-  }
+  if (state === "done") return <PledgeThanks patientName={patientName} campaignUrl={campaignUrl} />;
 
   return (
     <form onSubmit={handleSubmit} className="flex flex-col gap-4 rounded-3xl border border-stone-200 bg-white p-6">

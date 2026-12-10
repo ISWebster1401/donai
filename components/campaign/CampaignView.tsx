@@ -70,7 +70,7 @@ export function CampaignView({ slug }: Props) {
       </header>
       <DonorCounter total={pledges.length} goal={campaign.goal} />
       <DonorList pledges={pledges} />
-      <PledgeForm campaignId={campaign.id} />
+      <PledgeForm campaignId={campaign.id} patientName={campaign.first_name} campaignUrl={url} />
       <CanIDonateChat />
       {url && <ShareCampaign url={url} firstName={campaign.first_name} hospital={campaign.hospital} template={template} />}
       <p className="text-sm text-stone-500">{copy.voluntary}</p>
