@@ -27,3 +27,17 @@ body {
     transition-duration: 0.01ms !important;
   }
 }
+
+@keyframes entrada {
+  from { opacity: 0; transform: translateY(8px) scale(0.96); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes celebrar {
+  0% { opacity: 0; transform: scale(0.96); }
+  60% { opacity: 1; transform: scale(1.02); }
+  100% { transform: scale(1); }
+}
+
+.animate-entrada { animation: entrada 400ms ease-out both; }
+.animate-celebrar { animation: celebrar 700ms ease-out both; }
