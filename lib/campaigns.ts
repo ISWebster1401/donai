@@ -1,5 +1,6 @@
 // Campaign and pledge types plus data access.
 import { getSupabase } from "@/lib/supabase";
+import { MAX_DEADLINE_DAYS, isValidDeadline, isValidFirstName, normalizeBloodType } from "@/lib/validation";
 import { t } from "@/lib/i18n";
 
 export type Campaign = {
@@ -60,9 +61,11 @@ export function firstNameOnly(text: string): string {
 }
 
 export function validateCampaign(c: NewCampaign): string | null {
-  if (!firstNameOnly(c.first_name)) return t.campaign.validation.firstName;
+  if (!isValidFirstName(firstNameOnly(c.first_name))) return t.campaign.validation.firstName;
   if (!c.hospital.trim()) return t.campaign.validation.hospital;
   if (!Number.isInteger(c.goal) || c.goal < 1 || c.goal > MAX_GOAL) return t.campaign.validation.goal(MAX_GOAL);
+  if (c.blood_type && !normalizeBloodType(c.blood_type)) return t.campaign.validation.bloodType;
+  if (!isValidDeadline(c.deadline)) return t.campaign.validation.deadline(MAX_DEADLINE_DAYS);
   return null;
 }
 
@@ -74,7 +77,7 @@ export async function createCampaign(c: NewCampaign): Promise<string> {
     hospital: c.hospital.trim().slice(0, MAX_HOSPITAL),
     goal: c.goal,
     deadline: c.deadline || null,
-    blood_type: c.blood_type?.trim() || null,
+    blood_type: normalizeBloodType(c.blood_type),
     is_public: c.is_public,
   });
   if (error) throw new Error(error.message);

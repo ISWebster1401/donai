@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { MAX_GOAL, type NewCampaign } from "@/lib/campaigns";
 import { t } from "@/lib/i18n";
+import { BLOOD_TYPES, HOSPITAL_SUGGESTIONS, maxDeadlineIso, normalizeBloodType, todayIso } from "@/lib/validation";
 
 type Props = {
   initial: NewCampaign;
@@ -14,7 +15,7 @@ const FIELD = "w-full rounded-2xl border border-stone-200 bg-white px-4 py-3 tex
 
 export function CampaignForm({ initial, isSubmitting, onConfirm }: Props) {
   const copy = t.campaign.form;
-  const [campaign, setCampaign] = useState<NewCampaign>(initial);
+  const [campaign, setCampaign] = useState<NewCampaign>({ ...initial, blood_type: normalizeBloodType(initial.blood_type) });
   const [isAuthorized, setIsAuthorized] = useState(false);
   const update = (change: Partial<NewCampaign>) => setCampaign((c) => ({ ...c, ...change }));
 
@@ -31,7 +32,11 @@ export function CampaignForm({ initial, isSubmitting, onConfirm }: Props) {
       </label>
       <label className="flex flex-col gap-1 font-medium">
         {copy.hospital}
-        <input required maxLength={120} value={campaign.hospital} onChange={(e) => update({ hospital: e.target.value })} className={FIELD} />
+        <input required maxLength={120} list="hospital-suggestions" placeholder={copy.hospitalPlaceholder} value={campaign.hospital}
+          onChange={(e) => update({ hospital: e.target.value })} className={FIELD} />
+        <datalist id="hospital-suggestions">
+          {HOSPITAL_SUGGESTIONS.map((h) => <option key={h} value={h} />)}
+        </datalist>
       </label>
       <div className="grid grid-cols-2 gap-3">
         <label className="flex flex-col gap-1 font-medium">
@@ -41,13 +46,15 @@ export function CampaignForm({ initial, isSubmitting, onConfirm }: Props) {
         </label>
         <label className="flex flex-col gap-1 font-medium">
           {copy.deadline}
-          <input type="date" value={campaign.deadline ?? ""} onChange={(e) => update({ deadline: e.target.value || null })} className={FIELD} />
+          <input type="date" min={todayIso()} max={maxDeadlineIso()} value={campaign.deadline ?? ""} onChange={(e) => update({ deadline: e.target.value || null })} className={FIELD} />
         </label>
       </div>
       <label className="flex flex-col gap-1 font-medium">
         {copy.bloodType}
-        <input maxLength={8} placeholder={copy.bloodTypePlaceholder} value={campaign.blood_type ?? ""}
-          onChange={(e) => update({ blood_type: e.target.value || null })} className={FIELD} />
+        <select value={campaign.blood_type ?? ""} onChange={(e) => update({ blood_type: e.target.value || null })} className={FIELD}>
+          <option value="">{copy.bloodTypePlaceholder}</option>
+          {BLOOD_TYPES.map((type) => <option key={type} value={type}>{type}</option>)}
+        </select>
       </label>
       <label className="flex items-start gap-3 text-base">
         <input type="checkbox" checked={campaign.is_public} onChange={(e) => update({ is_public: e.target.checked })} className="mt-1 h-5 w-5 accent-red-600" />

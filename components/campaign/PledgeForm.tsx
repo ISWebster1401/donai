@@ -1,5 +1,6 @@
 "use client";
 // Pledge to donate: informational requirements + name + phone + explicit, unchecked consent.
+import { isValidChileanMobile, normalizePhone } from "@/lib/validation";
 import { useState } from "react";
 import { PledgeThanks } from "@/components/campaign/PledgeThanks";
 import { createPledge } from "@/lib/campaigns";
@@ -9,7 +10,6 @@ type Props = { campaignId: string; patientName: string; campaignUrl: string };
 type SubmitState = "idle" | "sending" | "done" | "error";
 
 const FIELD = "w-full rounded-2xl border border-stone-200 bg-white px-4 py-3 text-lg focus:border-red-500 focus:outline-none";
-const VALID_PHONE = /^\+?[0-9\s]{8,15}$/;
 
 export function PledgeForm({ campaignId, patientName, campaignUrl }: Props) {
   const copy = t.campaign.pledge;
@@ -22,14 +22,14 @@ export function PledgeForm({ campaignId, patientName, campaignUrl }: Props) {
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     if (!hasConsent) return;
-    if (!VALID_PHONE.test(phone.trim())) {
+    if (!isValidChileanMobile(phone)) {
       setState("error");
       setMessage(copy.phoneInvalid);
       return;
     }
     setState("sending");
     try {
-      await createPledge(campaignId, name, phone);
+      await createPledge(campaignId, name, normalizePhone(phone));
       setState("done");
     } catch (err: unknown) {
       console.error("pledge failed", err);
