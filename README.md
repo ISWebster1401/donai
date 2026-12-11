@@ -12,6 +12,9 @@ Built at Supabase Builder Day Santiago.
 - **Live counter** — Supabase Realtime updates the pledge count and donor list without reloading; readable from across a room when projected.
 - **Share** — AI-drafted, editable WhatsApp message plus a QR code.
 - **"¿Puedo donar?" assistant** — answers only with public Minsal requirements and never decides eligibility.
+- **Public campaign directory** — families can opt in (unticked by default) to list their campaign; donors browse "María needs 20 donors · 5 so far" cards that update live.
+- **Sign in with Google or email** — optional accounts so families keep campaigns across devices; anonymous campaigns are preserved when signing in (identity linking).
+- **Thank-you screen** — after pledging, donors see requirements again and can invite others via WhatsApp.
 - **Owner panel** — only the campaign owner sees phone numbers, marks donations and deletes pledges (enforced by Row Level Security).
 - **Graceful fallback** — every AI feature times out after 8 s and the app keeps working manually.
 
@@ -22,7 +25,7 @@ Next.js (App Router) · TypeScript · Tailwind CSS · Supabase (Postgres, Auth a
 ## Project structure
 
 ```
-app/                     routes: / (landing), /create, /c/[slug], /c/[slug]/panel
+app/                     routes: / (landing), /campaigns, /create, /login, /my-campaigns, /c/[slug], /c/[slug]/panel
 components/ai/           AI-powered UI (phrase campaign, WhatsApp share, chat)
 components/campaign/     campaign creation, public page, owner panel
 components/landing/      landing sections
@@ -61,6 +64,29 @@ supabase functions deploy extract-campaign can-i-donate --no-verify-jwt
 1. Add the locale to `LOCALES` in `lib/i18n/config.ts`.
 2. Copy `lib/i18n/es/` to `lib/i18n/<locale>/` and translate.
 3. Register it in `DICTIONARIES` in `lib/i18n/index.ts`.
+
+## How data flows
+
+```
+Family sentence ──▶ extract-campaign (AI, nothing stored) ──▶ family confirms ──▶ campaigns
+                                                                                    │
+                         WhatsApp link / QR  ◀──────────────────────────────────────┘
+                                │
+Donor ──▶ pledges (first name, public) ──▶ Realtime ──▶ live counter
+      └─▶ contacts (phone, RLS: campaign owner only)
+```
+
+## Roadmap
+
+- **Registered donors and reminders** — opt-in reminder when the general waiting period between donations has passed (the blood bank always decides eligibility).
+- **Automated WhatsApp messages** — via the WhatsApp Business API with approved templates.
+- **Donation receipt check with vision** — AI returns only `{ is_receipt: boolean }`, the photo is deleted right after.
+- **More languages** — the i18n layer is ready; add a dictionary.
+
+## Data sources
+
+- Minsal, *Informe de donación de sangre 2023–2025* (ORD C21 N°631, 2026): 38% altruistic donations in the public network in 2025, ~19 donations per 1,000 inhabitants, national goal of 30 per 1,000 by 2030.
+- WHO, *Blood safety and availability*: median of 28.9 donations per 1,000 people in high-income countries.
 
 ## Ethics and legal
 
