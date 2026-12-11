@@ -5,6 +5,9 @@ import type { Campaign } from "@/lib/campaigns";
 
 export type SessionInfo = { userId: string; email: string | null; isAnonymous: boolean };
 
+// Google stays hidden until the provider is configured in Supabase and this flag is set in Vercel.
+export const isGoogleAuthEnabled = process.env.NEXT_PUBLIC_GOOGLE_AUTH_ENABLED === "true";
+
 const VALID_EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export function isValidEmail(email: string): boolean {

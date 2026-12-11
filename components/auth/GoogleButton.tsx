@@ -1,7 +1,7 @@
 "use client";
 // Primary sign-in button. Keeps the current anonymous uid when possible (see continueWithGoogle).
 import { useState } from "react";
-import { continueWithGoogle } from "@/lib/auth";
+import { continueWithGoogle, isGoogleAuthEnabled } from "@/lib/auth";
 import { t } from "@/lib/i18n";
 
 type Props = { redirectPath: string };
@@ -21,6 +21,8 @@ export function GoogleButton({ redirectPath }: Props) {
   const copy = t.campaign.auth;
   const [isRedirecting, setIsRedirecting] = useState(false);
   const [error, setError] = useState<string | null>(null);
+
+  if (!isGoogleAuthEnabled) return null;
 
   async function handleClick() {
     setIsRedirecting(true);

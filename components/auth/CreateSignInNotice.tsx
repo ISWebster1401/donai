@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { GoogleButton } from "@/components/auth/GoogleButton";
-import { getSessionInfo } from "@/lib/auth";
+import { getSessionInfo, isGoogleAuthEnabled } from "@/lib/auth";
 import { t } from "@/lib/i18n";
 
 export function CreateSignInNotice() {
@@ -21,7 +21,7 @@ export function CreateSignInNotice() {
     <section className="flex flex-col gap-3 rounded-3xl bg-stone-100 p-5">
       <p className="text-stone-600">{copy.createNotice}</p>
       <GoogleButton redirectPath="/create" />
-      <Link href="/login" className="text-center text-sm text-stone-500 underline">{copy.useEmailLink}</Link>
+      <Link href="/login" className="text-center text-sm text-stone-500 underline">{isGoogleAuthEnabled ? copy.useEmailLink : copy.signInLink}</Link>
     </section>
   );
 }
