@@ -1,11 +1,13 @@
 "use client";
-// Gentle, optional nudge on /create for visitors without a permanent session.
+// Gentle, optional nudge on /create for visitors without a permanent session: Google first, email as a link.
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { GoogleButton } from "@/components/auth/GoogleButton";
 import { getSessionInfo } from "@/lib/auth";
 import { t } from "@/lib/i18n";
 
 export function CreateSignInNotice() {
+  const copy = t.campaign.auth;
   const [isVisible, setIsVisible] = useState(false);
 
   useEffect(() => {
@@ -16,8 +18,10 @@ export function CreateSignInNotice() {
 
   if (!isVisible) return null;
   return (
-    <Link href="/login" className="rounded-2xl bg-stone-100 px-4 py-3 text-stone-600 hover:bg-stone-200">
-      {t.campaign.auth.createNotice}
-    </Link>
+    <section className="flex flex-col gap-3 rounded-3xl bg-stone-100 p-5">
+      <p className="text-stone-600">{copy.createNotice}</p>
+      <GoogleButton redirectPath="/create" />
+      <Link href="/login" className="text-center text-sm text-stone-500 underline">{copy.useEmailLink}</Link>
+    </section>
   );
 }

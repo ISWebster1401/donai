@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { getSupabase, isSupabaseConfigured } from "@/lib/supabase";
+import { resumeGoogleIfIdentityExists } from "@/lib/auth";
 import { t } from "@/lib/i18n";
 
 export function SiteHeader() {
@@ -15,6 +16,9 @@ export function SiteHeader() {
     const isPermanent = (user: { is_anonymous?: boolean } | null | undefined) => Boolean(user && !user.is_anonymous);
     supabase.auth.getSession().then(({ data }) => setIsSignedIn(isPermanent(data.session?.user)));
     const { data } = supabase.auth.onAuthStateChange((_event, session) => setIsSignedIn(isPermanent(session?.user)));
+    // Every Google redirect lands on a page with this header, so the "already linked" fallback lives here once.
+    resumeGoogleIfIdentityExists(`${window.location.origin}${window.location.pathname}`)
+      .catch((e: unknown) => console.error("google fallback sign-in failed", e));
     return () => data.subscription.unsubscribe();
   }, []);
 
